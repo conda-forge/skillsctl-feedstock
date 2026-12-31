@@ -1,10 +1,20 @@
 conda_build_tool: rattler-build
-provider:
-  linux_aarch64: default
-  osx_arm64: default
+conda_install_tool: pixi
+conda_forge_output_validation: true
+conda_build:
+  pkg_format: '2'
 github:
   branch_name: main
   tooling_branch_name: main
-conda_build:
-  error_overlinking: true
-conda_forge_output_validation: true
+provider:
+  linux_aarch64: default
+  osx_arm64: default
+bot:
+  automerge: true
+  check_solvable: true
+  inspection: hint
+  version_updates:
+    sources:
+      - githubreleases
+    allowed_tag_globs:
+      - v[0-9]*.[0-9]*.[0-9]*

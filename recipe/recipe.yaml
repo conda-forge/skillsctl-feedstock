@@ -14,7 +14,7 @@ source:
   target_directory: src
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
@@ -37,7 +37,9 @@ outputs:
         - go-licenses
     tests:
       - script:
-          - skillsctl --version
+          - if: unix
+            then: skillsctl --version | grep -F "${{ version }}"
+            else: skillsctl --version | findstr "${{ version }}"
           - skillsctl --help
       - package_contents:
           bin:
